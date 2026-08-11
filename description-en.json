@@ -1,0 +1,72 @@
+{
+  "description": "Resumable Moonshot Kimi Code CLI connector that reuses existing CLI authentication, preserves native session IDs, and returns structured stream-json events.",
+  "domainCategory": "AI & Automation",
+  "subjectiveTechnologyElement": "DataSources",
+  "publisher": "BrainBoost Ltd.",
+  "publisher_website": "https://subjectivetechnologies.com",
+  "publisher_email": "plugins@subjectivetechnologies.com",
+  "disclaimer": "This VirtualGlass extension is not associated with, endorsed by, or approved by Moonshot AI. It may use Kimi Code CLI for convenience and is provided free to use. BrainBoost Ltd. is not responsible for any damages, losses, or issues resulting from its use.",
+  "sections": [
+    {
+      "type": "splitList",
+      "title": "Kimi CLI",
+      "text": "Resumable Moonshot Kimi Code CLI connector using provider-owned authentication and native conversation sessions.",
+      "image": {
+        "src": "/subjective_kimi_cli_datasource/icon.svg",
+        "alt": "Kimi CLI icon"
+      },
+      "list": [
+        "Connection type: ON_DEMAND",
+        "Config fields: authentication, optional API key, model, workspace, session, timeout, agent, skills, extra dirs, and telemetry",
+        "Output: Structured response, native session ID, Kimi events, usage, status, and errors."
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Typical workflow",
+      "intro": "Configure Kimi CLI with the connection fields and run it as part of a BrainBoost pipeline.",
+      "cards": [
+        {
+          "title": "Connect",
+          "text": "Reuse an existing Kimi CLI login by default. Configure workspace and model, then optionally select an existing session ID."
+        },
+        {
+          "title": "Fetch",
+          "text": "Start datasource and send chat messages. First turn creates a native Kimi session; later turns resume it."
+        },
+        {
+          "title": "Consume",
+          "text": "Consume normalized response, session ID, native events, usage, and error status from chat UI or downstream automation."
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "FAQ",
+      "items": [
+        {
+          "q": "What do I need to configure?",
+          "a": "Kimi Code CLI must be installed and logged in (or configured with providers in config.toml). Existing-session authentication requires no API key. Workspace defaults to the datasource process directory."
+        },
+        {
+          "q": "What does it output?",
+          "a": "Returns structured status, response text, native Kimi session ID, stream-json events, usage, and errors."
+        },
+        {
+          "q": "Where does the data go?",
+          "a": "Outputs are emitted to downstream subscribers in the BrainBoost pipeline. Some datasources also write artifacts (context files, catalogs, or exports) locally based on your configuration."
+        }
+      ]
+    },
+    {
+      "type": "finalCta",
+      "title": "Ready to use Kimi CLI?",
+      "text": "Add it to your BrainBoost pipeline and start ingesting.",
+      "primaryCta": {
+        "label": "Get Subjective Client",
+        "href": "/subjective-client-download"
+      },
+      "subtext": "Run this datasource locally with your own credentials and storage."
+    }
+  ]
+}
